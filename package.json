@@ -1,0 +1,39 @@
+{
+  "name": "@nassinger/render3d",
+  "version": "0.0.0",
+  "description": "Small 3D renderer for the 2D canvas: OBJ loading, painter sort, flat lighting, terrain.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "3d",
+    "renderer",
+    "obj",
+    "canvas",
+    "terrain",
+    "software-rendering"
+  ],
+  "author": "Gabriel Nassinger",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/im-nassinger/render3d.git"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
