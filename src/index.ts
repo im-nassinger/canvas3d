@@ -1,3 +1,12 @@
-// Small 3D renderer for the 2D canvas: OBJ loading, painter sort, flat lighting, terrain.
-// Not implemented yet. See README.md for the planned API.
-export {};
+export { Camera } from './Camera.ts';
+export type { CameraOptions } from './Camera.ts';
+export { Mesh } from './Mesh.ts';
+export type { Face, MeshOptions } from './Mesh.ts';
+export { Renderer } from './Renderer.ts';
+export type { DrawOptions } from './Renderer.ts';
+export { ValueNoise } from './ValueNoise.ts';
+export { parseOBJ } from './parseOBJ.ts';
+export { box, sphere, torus } from './shapes.ts';
+export { terrain } from './terrain.ts';
+export type { HeightBand, TerrainOptions } from './terrain.ts';
+export type { Vec3 } from './vector.ts';

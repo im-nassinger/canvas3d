@@ -17,7 +17,9 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "demo": "vite demo --host --port 8095",
+    "build:demo": "vite build demo --outDir ../demo-dist --emptyOutDir"
   },
   "keywords": [
     "3d",
@@ -34,6 +36,7 @@
     "url": "git+https://github.com/im-nassinger/canvas3d.git"
   },
   "devDependencies": {
-    "typescript": "^5.8.0"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
   }
 }
