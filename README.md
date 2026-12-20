@@ -1,21 +1,21 @@
-# @nassinger/render3d
+# @nassinger/canvas3d
 
 A small 3D renderer for the plain 2D canvas, in TypeScript with no dependencies and no WebGL. It loads OBJ models, projects them, sorts the faces back to front and fills them with simple lighting. It also includes a terrain generator.
 
-[Live demo](https://nassinger.com/#lab) | [npm](https://www.npmjs.com/package/@nassinger/render3d)
+[Live demo](https://nassinger.com/#lab) | [npm](https://www.npmjs.com/package/@nassinger/canvas3d)
 
 > Status: in development. The API below is the plan and may change before 1.0.
 
 ## Install
 
 ```sh
-npm install @nassinger/render3d
+npm install @nassinger/canvas3d
 ```
 
 ## Quick start
 
 ```ts
-import { Renderer, Camera, parseOBJ, torus } from '@nassinger/render3d';
+import { Renderer, Camera, parseOBJ, torus } from '@nassinger/canvas3d';
 
 const renderer = new Renderer(ctx);
 const camera = new Camera({ fov: 60, distance: 5 });
@@ -33,7 +33,7 @@ requestAnimationFrame(frame);
 ## Terrain
 
 ```ts
-import { terrain } from '@nassinger/render3d';
+import { terrain } from '@nassinger/canvas3d';
 
 const land = terrain({ size: 48, height: 6, seed: 7 }); // a mesh, colored by height
 ```

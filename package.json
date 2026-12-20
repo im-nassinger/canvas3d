@@ -1,5 +1,5 @@
 {
-  "name": "@nassinger/render3d",
+  "name": "@nassinger/canvas3d",
   "version": "0.0.0",
   "description": "Small 3D renderer for the 2D canvas: OBJ loading, painter sort, flat lighting, terrain.",
   "type": "module",
@@ -31,7 +31,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/im-nassinger/render3d.git"
+    "url": "git+https://github.com/im-nassinger/canvas3d.git"
   },
   "devDependencies": {
     "typescript": "^5.6.0"
