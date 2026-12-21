@@ -1,4 +1,4 @@
-import { box, parseOBJ, sphere, terrain, torus } from '../src/index.ts';
+import { box, parseOBJ, sphere, terrain, torus, torusKnot } from '../src/index.ts';
 import type { Mesh } from '../src/index.ts';
 import gemText from './models/gem.obj?raw';
 
@@ -33,6 +33,22 @@ const torusScene: Scene = {
         });
 
         return [ring];
+    },
+};
+
+const knotScene: Scene = {
+    name: 'Knot',
+    tip: 'A trefoil knot from torusKnot(2, 3). Drag to orbit.',
+    pitch: 0.7,
+    build() {
+        const knot = torusKnot(2, 3, 1.25, 0.17, 120, 8);
+
+        knot.faces.forEach((face, index) => {
+            const segment = Math.floor(index / 8);
+            face.color = COLORS[Math.floor(segment / 24) % COLORS.length];
+        });
+
+        return [knot];
     },
 };
 
@@ -76,4 +92,4 @@ const modelScene: Scene = {
     },
 };
 
-export const SCENES = [terrainScene, torusScene, shapesScene, modelScene];
+export const SCENES = [terrainScene, torusScene, knotScene, shapesScene, modelScene];

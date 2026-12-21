@@ -10,10 +10,21 @@ export function parseHex(hex: string): Rgb {
     return [red, green, blue];
 }
 
-export function shade(color: Rgb, brightness: number) {
-    const red = Math.round(color[0] * brightness);
-    const green = Math.round(color[1] * brightness);
-    const blue = Math.round(color[2] * brightness);
+// Lit color, optionally pulled toward a fog color: fogAmount 0 keeps the color, 1 gives pure fog.
+export function shade(color: Rgb, brightness: number, fog?: Rgb, fogAmount = 0) {
+    let red = color[0] * brightness;
+    let green = color[1] * brightness;
+    let blue = color[2] * brightness;
+
+    if (fog !== undefined) {
+        red += (fog[0] - red) * fogAmount;
+        green += (fog[1] - green) * fogAmount;
+        blue += (fog[2] - blue) * fogAmount;
+    }
+
+    red = Math.round(red);
+    green = Math.round(green);
+    blue = Math.round(blue);
 
     return `rgb(${red},${green},${blue})`;
 }

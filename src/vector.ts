@@ -46,3 +46,11 @@ export function rotate(point: Vec3, rotation: Vec3): Vec3 {
 
     return [x, y, z];
 }
+
+export function add(a: Vec3, b: Vec3): Vec3 {
+    return [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+}
+
+export function scale(vector: Vec3, factor: number): Vec3 {
+    return [vector[0] * factor, vector[1] * factor, vector[2] * factor];
+}

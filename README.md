@@ -48,13 +48,13 @@ renderer.draw([model, land], camera);             // several meshes are sorted t
 | Call | What it does |
 | --- | --- |
 | `new Renderer(ctx, width?, height?)` | Draws into a 2D canvas context. `resize(width, height)` when the canvas changes (use CSS pixels if you scale the context for devicePixelRatio). |
-| `renderer.draw(meshes, camera, { light, ambient })` | Transforms, culls, lights, sorts and fills the faces of one mesh or a list. `light` is the direction the light travels; `ambient` (0 to 1) is how bright unlit faces are. `drawnFaces` tells how many made it. |
+| `renderer.draw(meshes, camera, { light, ambient, fog })` | Transforms, culls, lights, sorts and fills the faces of one mesh or a list. `light` is the direction the light travels; `ambient` (0 to 1) is how bright unlit faces are; `fog: { color, near, far }` fades faces into a color with distance. `drawnFaces` tells how many made it. |
 | `renderer.clear(color?)` | Fills the canvas, or clears it when no color is given. |
 | `new Camera({ fov, distance, yaw, pitch })` | An orbit camera that always looks at the origin. `orbit(deltaYaw, deltaPitch)` for drag to rotate. |
 | `new Mesh(vertices, faces, { color, doubleSided })` | Vertices are `[x, y, z]`; a face is `{ indices, color? }` with three or more indices, counter-clockwise from the front. Set `position`, `rotation` (radians around x, y, z) and `color` any time. |
 | `mesh.fit(radius)` | Centers the mesh and scales it to the given radius. |
 | `parseOBJ(text)` | Reads `v` and `f` lines of an OBJ file into a `Mesh`. Faces keep their polygon shape. |
-| `box(size)`, `sphere(radius, segments, rings)`, `torus(radius, tube, segments, sides)` | Built-in shapes. |
+| `box(size)`, `sphere(radius, segments, rings)`, `torus(radius, tube, segments, sides)`, `torusKnot(p, q, radius, tube, segments, sides)` | Built-in shapes. `torusKnot(2, 3)` is a trefoil knot. |
 | `terrain({ size, width, height, seed, hills, seaLevel, waterColor, bands })` | A grid mesh shaped by value noise, flat water under `seaLevel`, colored by height bands. |
 | `new ValueNoise(seed)` | The noise behind `terrain`: `at(x, y)` and `fractal(x, y, octaves)`, both 0 to 1. |
 

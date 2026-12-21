@@ -10,6 +10,20 @@ export type DrawOptions = {
     light?: Vec3;
     // Brightness of faces the light does not reach, 0 to 1.
     ambient?: number;
+    // Faces fade into this color with distance: untouched at `near`, gone at `far` (camera distances).
+    fog?: Fog;
+};
+
+export type Fog = {
+    color: string;
+    near: number;
+    far: number;
+};
+
+type Lighting = {
+    towardLight: Vec3;
+    ambient: number;
+    fog: Fog | undefined;
 };
 
 type ScreenFace = {
@@ -60,7 +74,7 @@ export class Renderer {
         const screenFaces: ScreenFace[] = [];
 
         for (const mesh of meshList) {
-            this.collectFaces(mesh, camera, towardLight, ambient, screenFaces);
+            this.collectFaces(mesh, camera, { towardLight, ambient, fog: options.fog }, screenFaces);
         }
 
         // Painter's algorithm: far faces first, so near ones paint over them.
@@ -73,7 +87,10 @@ export class Renderer {
         this.drawnFaces = screenFaces.length;
     }
 
-    private collectFaces(mesh: Mesh, camera: Camera, towardLight: Vec3, ambient: number, output: ScreenFace[]) {
+    private collectFaces(mesh: Mesh, camera: Camera, lighting: Lighting, output: ScreenFace[]) {
+        const { towardLight, ambient, fog } = lighting;
+        const fogColor = fog === undefined ? undefined : this.rgb(fog.color);
+
         const world = mesh.worldVertices();
         const view = world.map(point => camera.toView(point));
         const eye = camera.position;
@@ -115,7 +132,14 @@ export class Renderer {
             }
 
             const depth = depthSum / face.indices.length;
-            const fill = shade(baseColor, brightness);
+            let fogAmount = 0;
+
+            if (fog !== undefined) {
+                const throughFog = (depth - fog.near) / (fog.far - fog.near);
+                fogAmount = Math.max(0, Math.min(1, throughFog));
+            }
+
+            const fill = shade(baseColor, brightness, fogColor, fogAmount);
             output.push({ depth, points, fill });
         }
     }

@@ -1,5 +1,6 @@
 import { Mesh } from './Mesh.ts';
 import type { Face } from './Mesh.ts';
+import { add, cross, dot, normalize, scale, subtract } from './vector.ts';
 import type { Vec3 } from './vector.ts';
 
 const TAU = Math.PI * 2;
@@ -101,4 +102,54 @@ export function torus(radius = 1, tube = 0.4, segments = 32, sides = 16) {
     }
 
     return new Mesh(vertices, faces);
+}
+
+// A tube that winds p times around the axis while it loops q times through the hole, like a pretzel.
+// p = 2, q = 3 is the trefoil knot. Faces go segment by segment along the tube, `sides` per segment.
+export function torusKnot(p = 2, q = 3, radius = 1, tube = 0.15, segments = 120, sides = 8) {
+    const vertices: Vec3[] = [];
+
+    for (let segment = 0; segment < segments; segment++) {
+        const along = (segment / segments) * TAU;
+        const center = knotPoint(along, p, q, radius);
+        const ahead = knotPoint(along + 0.01, p, q, radius);
+        const tangent = normalize(subtract(ahead, center));
+
+        // The direction from the middle of the knot out to the curve, made square to the tangent.
+        const outward = normalize(subtract(center, scale(tangent, dot(center, tangent))));
+        const sideways = cross(tangent, outward);
+
+        for (let side = 0; side < sides; side++) {
+            const angle = (side / sides) * TAU;
+            const offsetOut = scale(outward, Math.cos(angle) * tube);
+            const offsetSide = scale(sideways, Math.sin(angle) * tube);
+            vertices.push(add(add(center, offsetOut), offsetSide));
+        }
+    }
+
+    const faces: Face[] = [];
+
+    for (let segment = 0; segment < segments; segment++) {
+        const nextSegment = (segment + 1) % segments;
+
+        for (let side = 0; side < sides; side++) {
+            const nextSide = (side + 1) % sides;
+            const a = segment * sides + side;
+            const b = segment * sides + nextSide;
+            const c = nextSegment * sides + nextSide;
+            const d = nextSegment * sides + side;
+            faces.push({ indices: [a, b, c, d] });
+        }
+    }
+
+    return new Mesh(vertices, faces);
+}
+
+function knotPoint(along: number, p: number, q: number, radius: number): Vec3 {
+    const ringRadius = (radius * (2 + Math.cos(q * along))) / 3;
+    const x = ringRadius * Math.cos(p * along);
+    const y = (-radius * Math.sin(q * along)) / 3;
+    const z = ringRadius * Math.sin(p * along);
+
+    return [x, y, z];
 }
